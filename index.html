@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideWeb - Ride Safe. Ride Stylish.</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-bicycle"></i> RideWeb
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cart">
+                            Cart <span class="badge bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-login ms-3" id="loginButton" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== LOGIN MODAL ==================== -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to RideWeb</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <span class="btn-text">Login</span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small>Demo: Use any email/password</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HOME SECTION ==================== -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container h-100">
+                <div class="row h-100 align-items-center">
+                    <div class="col-lg-8 mx-auto text-center hero-content">
+                        <h1 class="display-2 fw-bold mb-4">Ride Safe. Ride Stylish.</h1>
+                        <p class="lead mb-5">Premium riding gear for every journey. Protection meets performance.</p>
+                        <a href="#products" class="btn btn-cta btn-lg">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATEGORIES SECTION ==================== -->
+    <section id="categories" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Browse by Category</h2>
+                <p class="section-subtitle">Find the perfect gear for your ride</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4>Helmets</h4>
+                        <p>Full-face, modular, and open-face helmets</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h4>Jackets</h4>
+                        <p>Leather, textile, and armored jackets</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-hand-thumbs-up"></i>
+                        </div>
+                        <h4>Gloves</h4>
+                        <p>Racing, touring, and all-weather gloves</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-snow"></i>
+                        </div>
+                        <h4>Pants</h4>
+                        <p>Riding pants with armor protection</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h4>Complete Kits</h4>
+                        <p>Full gear bundles at great prices</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h4>Accessories</h4>
+                        <p>Bags, boots, and protective gear</p>
+                        <a href="#products" class="btn btn-outline-red">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS SECTION ==================== -->
+    <section id="products" class="section-padding bg-dark-alt">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Top picks from our collection</p>
+            </div>
+
+            <div class="row g-4" id="productGrid">
+                <div class="col-12 text-center">
+                    <div class="spinner-border text-danger" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CART SECTION ==================== -->
+    <section id="cart" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Shopping Cart</h2>
+                <p class="section-subtitle">Review your items</p>
+            </div>
+
+            <div class="cart-container">
+                <div class="table-responsive">
+                    <table class="table cart-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartItems">
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+                                    <i class="bi bi-cart-x" style="font-size: 3rem; color: var(--text-muted);"></i>
+                                    <p class="mt-3">Your cart is empty</p>
+                                    <a href="#products" class="btn btn-primary">Start Shopping</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="row justify-content-end">
+                        <div class="col-lg-4">
+                            <div class="summary-box">
+                                <h5 class="mb-3">Order Summary</h5>
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="cartSubtotal">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping</span>
+                                    <span id="cartShipping">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (18%)</span>
+                                    <span id="cartTax">₹0</span>
+                                </div>
+                                <hr>
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span id="cartTotal">₹0</span>
+                                </div>
+                                <button class="btn btn-checkout w-100 mt-3" onclick="checkout()">
+                                    <i class="bi bi-credit-card"></i> Proceed to Checkout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section-padding bg-dark-alt">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">We're here to help you ride better</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="contact-form-container">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="contactEmail" name="email" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" name="subject" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                    <button type="submit" class="btn btn-submit">
+                                        <i class="bi bi-send"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="store-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <div>
+                                <h6>Visit Our Store</h6>
+                                <p>RideWeb Moto Pvt. Ltd.<br>Lalbaug, Mumbai, Maharashtra, India</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <div>
+                                <h6>Call Us</h6>
+                                <p>+917506941415<br>Mon - Sat: 9:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-envelope-fill"></i>
+                            </div>
+                            <div>
+                                <h6>Email Us</h6>
+                                <p>bhujbalviplav@gmail.com<br>info@rideweb.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-clock-fill"></i>
+                            </div>
+                            <div>
+                                <h6>Business Hours</h6>
+                                <p>Monday - Friday: 9:00 AM - 8:00 PM<br>
+                                Saturday: 10:00 AM - 6:00 PM<br>
+                                Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="footer-brand mb-3">
+                        <i class="bi bi-bicycle"></i> RideWeb
+                    </div>
+                    <p class="footer-tagline">Ride Safe. Ride Stylish.</p>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#categories">Categories</a>
+                        <a href="#products">Products</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+
+                    <p class="footer-copyright">
+                        &copy; 2025 RideWeb by Viplav Bhujbal. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- RideWeb Application Script -->
+    <script>
+        // ==================== CONFIGURATION ====================
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby82AahVh5QDD3lIyBRhgK9IuWIMeZZY3F6ce4sLTXQSSw8NfX1XJ4j_Ns-Wd5jVZLYXw/exec';
+
+        // ==================== GLOBAL STATE ====================
+        let currentUser = null;
+        let cart = [];
+        let products = [];
+
+        // ==================== API HELPER FUNCTIONS ====================
+        
+        async function callAppsScript(action, data = {}) {
+            try {
+                const payload = { action, ...data };
+                
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                return { success: true };
+                
+            } catch (error) {
+                console.error('API Error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        async function getFromAppsScript(action, params = '') {
+            try {
+                const url = `${APPS_SCRIPT_URL}?action=${action}${params}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('API Error:', error);
+                return null;
+            }
+        }
+
+        // ==================== LOGIN MANAGEMENT ====================
+
+        class LoginManager {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                const loginForm = document.getElementById('loginForm');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', this.handleLogin.bind(this));
+                }
+
+                const loginButton = document.getElementById('loginButton');
+                if (loginButton) {
+                    loginButton.addEventListener('click', (e) => {
+                        if (currentUser) {
+                            e.preventDefault();
+                            this.logout();
+                        }
+                    });
+                }
+
+                this.updateUI();
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                const form = e.target;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const btnText = submitBtn.querySelector('.btn-text');
+                const spinner = submitBtn.querySelector('.spinner-border');
+                
+                btnText.classList.add('d-none');
+                spinner.classList.remove('d-none');
+                submitBtn.disabled = true;
+
+                const email = form.email.value;
+                const password = form.password.value;
+
+                // DEMO MODE - Works immediately
+                setTimeout(() => {
+                    currentUser = {
+                        email: email,
+                        name: email.split('@')[0],
+                        userId: Date.now()
+                    };
+
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                    modal.hide();
+
+                    this.updateUI();
+                    showNotification('Login successful! Welcome ' + currentUser.name, 'success');
+
+                    // Log to Google Sheets in background
+                    callAppsScript('login', { email, password });
+
+                    form.reset();
+                    btnText.classList.remove('d-none');
+                    spinner.classList.add('d-none');
+                    submitBtn.disabled = false;
+
+                    loadCart();
+                }, 1000);
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    currentUser = null;
+                    cart = [];
+                    this.updateUI();
+                    updateCartDisplay();
+                    showNotification('Logged out successfully', 'info');
+                }
+            }
+
+            updateUI() {
+                const loginBtn = document.getElementById('loginButton');
+                if (!loginBtn) return;
+
+                if (currentUser) {
+                    loginBtn.innerHTML = `<i class="bi bi-person-circle"></i> ${currentUser.name}`;
+                    loginBtn.removeAttribute('data-bs-toggle');
+                    loginBtn.removeAttribute('data-bs-target');
+                } else {
+                    loginBtn.innerHTML = `<i class="bi bi-box-arrow-in-right"></i> Login`;
+                    loginBtn.setAttribute('data-bs-toggle', 'modal');
+                    loginBtn.setAttribute('data-bs-target', '#loginModal');
+                }
+            }
+        }
+
+        // ==================== PRODUCT MANAGEMENT ====================
+
+        async function loadProducts() {
+            console.log('Loading products...');
+            try {
+                const data = await getFromAppsScript('getProducts');
+                
+                if (data && Array.isArray(data) && data.length > 0) {
+                    products = data;
+                    console.log('Loaded from Google Sheets:', products.length);
+                } else {
+                    products = getSampleProducts();
+                    console.log('Using sample products');
+                }
+
+                displayProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                products = getSampleProducts();
+                displayProducts();
+            }
+        }
+
+        function getSampleProducts() {
+            return [
+                {
+                    product_id: '1',
+                    name: 'Carbon Fiber Helmet',
+                    category: 'Helmets',
+                    price: 24999,
+                    description: 'Premium carbon fiber helmet with advanced safety features',
+                    image_url: 'carbonfiberhelmet.webp',
+                    rating: 4.5,
+                    stock: 15,
+                    badge: 'new'
+                },
+                {
+                    product_id: '2',
+                    name: 'Leather Sport Jacket',
+                    category: 'Jackets',
+                    price: 26639,
+                    description: 'Premium leather jacket with armor protection',
+                    image_url: 'jacket.jpg',
+                    rating: 4.0,
+                    stock: 8,
+                    original_price: 33299,
+                    badge: 'sale'
+                },
+                {
+                    product_id: '3',
+                    name: 'Racing Gloves Pro',
+                    category: 'Gloves',
+                    price: 7499,
+                    description: 'Professional racing gloves with touchscreen compatibility',
+                    image_url: 'gloves.jpg',
+                    rating: 5.0,
+                    stock: 25
+                },
+                {
+                    product_id: '4',
+                    name: 'Armored Riding Pants',
+                    category: 'Pants',
+                    price: 16649,
+                    description: 'Kevlar reinforced riding pants with knee armor',
+                    image_url: 'pants.jpg',
+                    rating: 4.5,
+                    stock: 12,
+                    badge: 'new'
+                },
+                {
+                    product_id: '5',
+                    name: 'Adventure Touring Kit',
+                    category: 'Kits',
+                    price: 74999,
+                    description: 'Complete touring gear bundle',
+                    image_url: 'kit.jpg',
+                    rating: 4.8,
+                    stock: 5,
+                    original_price: 89999,
+                    badge: 'sale'
+                },
+                {
+                    product_id: '6',
+                    name: 'Motorcycle Boots',
+                    category: 'Accessories',
+                    price: 12499,
+                    description: 'Waterproof boots with ankle protection',
+                    image_url: 'boots.webp',
+                    rating: 4.3,
+                    stock: 18
+                },
+                {
+                    product_id: '7',
+                    name: 'Back Protector',
+                    category: 'Accessories',
+                    price: 8999,
+                    description: 'CE certified back protector',
+                    image_url: 'protector.jpg',
+                    rating: 4.6,
+                    stock: 20
+                },
+                {
+                    product_id: '8',
+                    name: 'Rain Suit Pro',
+                    category: 'Kits',
+                    price: 5499,
+                    description: 'Waterproof rain suit',
+                    image_url: 'rainsuit.webp',
+                    rating: 4.2,
+                    stock: 30  
+                }
+            ];
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center py-5"><p>No products available</p></div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => `
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${product.image_url}" alt="${product.name}">
+                            ${product.badge === 'new' ? '<span class="badge-new">New</span>' : ''}
+                            ${product.badge === 'sale' ? '<span class="badge-sale">Sale</span>' : ''}
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">${product.name}</h5>
+                            <p class="product-category">${product.category}</p>
+                            <div class="product-rating mb-2">
+                                ${getStarRating(product.rating)}
+                                <span class="ms-2">(${product.rating})</span>
+                            </div>
+                            <div class="product-price">
+                                ${product.original_price ? `<span class="original-price">₹${product.original_price.toLocaleString('en-IN')}</span>` : ''}
+                                ₹${product.price.toLocaleString('en-IN')}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-view" onclick="viewProduct('${product.product_id}')">View Details</button>
+                                <button class="btn btn-cart" onclick="addToCart('${product.product_id}')">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let stars = '';
+
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="bi bi-star-fill"></i>';
+            }
+
+            if (hasHalfStar) {
+                stars += '<i class="bi bi-star-half"></i>';
+            }
+
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="bi bi-star"></i>';
+            }
+
+            return stars;
+        }
+
+        function viewProduct(productId) {
+            const product = products.find(p => p.product_id === productId);
+            if (product) {
+                if (currentUser) {
+                    callAppsScript('trackProductView', {
+                        user_id: currentUser.userId,
+                        product_id: productId,
+                        product_name: product.name
+                    });
+                }
+                
+                alert(`Product: ${product.name}\n\nPrice: ₹${product.price.toLocaleString('en-IN')}\n\n${product.description}\n\nStock: ${product.stock} units`);
+            }
+        }
+
+        // ==================== CART MANAGEMENT ====================
+
+        function addToCart(productId) {
+            if (!currentUser) {
+                showNotification('Please login to add items to cart', 'info');
+                document.getElementById('loginButton').click();
+                return;
+            }
+
+            const product = products.find(p => p.product_id === productId);
+            if (!product) {
+                showNotification('Product not found', 'error');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.product_id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    product_id: productId,
+                    name: product.name,
+                    price: product.price,
+                    image_url: product.image_url,
+                    quantity: 1
+                });
+            }
+
+            callAppsScript('addToCart', {
+                user_id: currentUser.userId,
+                product_id: productId,
+                quantity: 1
+            });
+
+            updateCartDisplay();
+            showNotification(`${product.name} added to cart!`, 'success');
+        }
+
+        function updateQuantity(productId, quantity) {
+            const item = cart.find(item => item.product_id === productId);
+            if (item) {
+                item.quantity = parseInt(quantity);
+                
+                callAppsScript('updateCart', {
+                    user_id: currentUser.userId,
+                    product_id: productId,
+                    quantity: item.quantity
+                });
+
+                updateCartDisplay();
+                showNotification('Cart updated', 'success');
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.product_id !== productId);
+            
+            callAppsScript('removeFromCart', {
+                user_id: currentUser.userId,
+                product_id: productId
+            });
+
+            updateCartDisplay();
+            showNotification('Item removed from cart', 'info');
+        }
+
+        async function loadCart() {
+            if (!currentUser) {
+                cart = [];
+                updateCartDisplay();
+                return;
+            }
+
+            try {
+                const data = await getFromAppsScript('getCart', `&user_id=${currentUser.userId}`);
+                if (data && data.length > 0) {
+                    cart = data;
+                }
+            } catch (error) {
+                console.error('Error loading cart:', error);
+            }
+
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (!cartItems) return;
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'inline-block' : 'none';
+            }
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <i class="bi bi-cart-x" style="font-size: 3rem; color: var(--text-muted);"></i>
+                            <p class="mt-3">Your cart is empty</p>
+                            <a href="#products" class="btn btn-primary">Start Shopping</a>
+                        </td>
+                    </tr>
+                `;
+                if (cartSummary) cartSummary.style.display = 'none';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <tr>
+                    <td>
+                        <div class="cart-product-info">
+                            <img src="${item.image_url}" alt="${item.name}">
+                            <div>
+                                <h6>${item.name}</h6>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="price">₹${item.price.toLocaleString('en-IN')}</td>
+                    <td>
+                        <div class="quantity-form">
+                            <input type="number" value="${item.quantity}" min="1" max="10" class="quantity-input" onchange="updateQuantity('${item.product_id}', this.value)">
+                        </div>
+                    </td>
+                    <td class="subtotal">₹${(item.price * item.quantity).toLocaleString('en-IN')}</td>
+                    <td>
+                        <button class="btn btn-remove" onclick="removeFromCart('${item.product_id}')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 50000 ? 0 : 1250;
+            const tax = subtotal * 0.18;
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('cartShipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping.toLocaleString('en-IN')}`;
+            document.getElementById('cartTax').textContent = `₹${Math.round(tax).toLocaleString('en-IN')}`;
+            document.getElementById('cartTotal').textContent = `₹${Math.round(total).toLocaleString('en-IN')}`;
+
+            if (cartSummary) cartSummary.style.display = 'block';
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                showNotification('Please login to checkout', 'info');
+                return;
+            }
+
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', 'info');
+                return;
+            }
+
+            const total = document.getElementById('cartTotal').textContent;
+            alert(`Thank you for your order!\n\nTotal Amount: ${total}\n\nPayment gateway coming soon!`);
+        }
+
+        // ==================== CONTACT FORM ====================
+
+        document.getElementById('contactForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="spinner-border spinner-border-sm me-2"></i>Sending...';
+            submitBtn.disabled = true;
+
+            const formData = {
+                name: this.name.value,
+                email: this.email.value,
+                subject: this.subject.value,
+                message: this.message.value
+            };
+
+            await callAppsScript('contact', formData);
+
+            setTimeout(() => {
+                showNotification('Message sent successfully!', 'success');
+                this.reset();
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+            }, 1000);
+        });
+
+        // ==================== NOTIFICATION SYSTEM ====================
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} notification-toast`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                z-index: 9999;
+                min-width: 300px;
+                opacity: 0;
+                transform: translateX(100%);
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            `;
+            
+            const iconMap = {
+                'success': 'check-circle',
+                'error': 'exclamation-triangle',
+                'info': 'info-circle'
+            };
+            
+            notification.innerHTML = `
+                <i class="bi bi-${iconMap[type] || 'info-circle'}"></i>
+                ${message}
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // ==================== INITIALIZATION ====================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 RideWeb Ready!');
+            
+            window.loginManager = new LoginManager();
+            loadProducts();
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href.length <= 1) return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
